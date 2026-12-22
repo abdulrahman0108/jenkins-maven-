@@ -1,0 +1,21 @@
+pipeline{
+    agent any
+    stages{
+        stage('last success build'){
+            steps{
+                  copyArtifacts(
+                    projectName : 'maven artifacts'
+                  )
+            }
+        }
+        stage('verify artifacts'){
+            steps{
+                sh """
+                   echo "checking copied jar files"
+                   find . -type f -name "*.jar" -print
+                   ls -lh target/
+                """
+            }
+        }
+    }
+}

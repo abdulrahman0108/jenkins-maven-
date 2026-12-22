@@ -1,0 +1,49 @@
+pipeline {
+    agent any
+    parameters {
+        choice(
+            name: 'DEPLOY_ENV',
+            choices: ['DEV','UAT','PROD'],
+            description: 'Select deployment environment'
+        )
+    }
+    stages {
+        stage('Build'){
+            steps{
+                echo 'Building application'
+            }
+        }
+        stage('deploy to dev'){
+            when {
+              expression{
+                params.DEPLOY_ENV =='test'
+              }
+            }
+            steps{
+                echo 'Deploying to DEV'
+            }
+        }
+        stage('deploying to uat') {
+            when{
+                expression{
+                    params.DEPLOY_ENV == 'uat'
+                }
+            }
+            steps {
+                echo 'Deploying to UAT'
+            }
+        }
+        stage('deploying to prod'){
+            when{
+                expression{
+                    params.DEPLOY_ENV =='PROD'
+                }
+            }
+            steps{
+                echo' deploying to prod'
+            }
+        }
+
+
+    }
+}

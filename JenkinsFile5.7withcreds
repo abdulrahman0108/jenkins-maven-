@@ -1,0 +1,21 @@
+pipeline {
+    agent any 
+    stages {
+        stage ('credemntials') {
+            steps {
+                withCredentials ([
+                    usernamePassword(
+                        credentialsId: 'github-credentials',
+                        usernameVariable: 'MY_USER',
+                        passwordVariable :'my_passowrd'
+                    )
+                ])
+                {
+                    sh """
+                      echo "my username :$MY_USER"
+                      """
+                }
+            }
+        }
+    }
+}

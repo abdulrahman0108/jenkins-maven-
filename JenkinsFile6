@@ -1,0 +1,16 @@
+pipeline{
+    agent any
+    stages{
+        stage('check maven'){
+            steps{
+                sh 'java -version'
+            }
+
+        }
+        stage('maven'){
+            steps{
+                sh 'mvn -version'
+            }
+        }
+    }
+}

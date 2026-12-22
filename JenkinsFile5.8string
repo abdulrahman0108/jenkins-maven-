@@ -1,0 +1,20 @@
+pipeline {
+    agent any
+    stages {
+        stage('github token') {
+            steps {
+                withCredentials([
+                    string{
+                        credentialsId : 'Github_Token',
+                        variable : 'GITHUB_TOKEN'
+                    }
+                ])
+                {
+                    sh """
+                    echo" credentials has been retrived successfully"
+                    """
+                }
+            }
+        }
+    }
+}

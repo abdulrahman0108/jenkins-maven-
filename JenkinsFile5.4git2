@@ -1,0 +1,24 @@
+pipeline{
+    agent any
+    parameters{
+        string(
+            name: 'BRANCH_NAME',
+            defaultValue : 'master',
+            description : 'Enter Git branch name'
+        )
+    }
+    stages{
+        stage('git checkout') {
+            steps{
+                git branch : "${params.BRANCH_NAME}",
+                url: 'https://github.com/jenkins-docs/simple-java-maven-app.git'
+            }
+        }
+        stage('verify branch'){
+            steps{
+                sh 'git branch --show-current'
+                sh 'git log -1 --oneline'
+            }
+        }
+    }
+}

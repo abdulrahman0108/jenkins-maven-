@@ -1,0 +1,44 @@
+pipeline {
+    agent any
+    stages{
+        stage('definition of variables') {
+            steps{
+                script{
+                    def name = 'Abdul'
+                    def role = 'DevOps engineer'
+                    def exp = 4.5
+
+                    echo "My name is ${name}"
+                    echo "Role is ${role}"
+                    echo "my experience is ${exp} in years"
+
+                }
+            }
+        }
+            stage('use of varibales') {
+                steps{
+                    script{
+                        def environment = 'test'
+                        def application = 'surveillance'
+
+                        echo " the application is in ${environment}"
+                        echo " the application name is ${application}"
+                    }
+                }
+            }
+            stage('shell script'){
+                steps{
+                    script{
+                        def app ="workbench"
+
+                        sh """
+                        echo "this is application is ${app}"
+                        echo "Running as user "
+                        who am i
+                        date
+                        """
+                    }
+                }
+            }
+    }
+}

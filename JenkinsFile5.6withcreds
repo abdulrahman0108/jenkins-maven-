@@ -1,0 +1,21 @@
+pipeline {
+    agent any 
+    stages {
+        stage ('chck credentials') {
+            steps {
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'github-credentials',
+                        usernameVariable : 'MY_USER',
+                        passwordVariable : 'MY_PASSWORD'
+                    )
+                ]) {
+                    sh """
+                      echo "credentils retrived successfully"
+                      echo "Username : $MY_USER"
+                      """
+                }
+            }
+        }
+    }
+}

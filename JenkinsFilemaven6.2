@@ -1,0 +1,72 @@
+pipeline{
+    agent any
+    tools {
+        jdk 'JDK21'
+    }
+    stages{
+        stage('github pull') {
+            steps{
+                git branch : 'master',
+                url : 'https://github.com/jenkins-docs/simple-java-maven-app.git'
+            }
+        }
+        stage('Java Troubleshooting') {
+          steps {
+             sh '''
+              echo "===== JAVA HOME ====="
+              echo "$JAVA_HOME"
+
+              echo "===== JAVA ====="
+              which java
+              java -version
+
+              echo "===== JAVAC ====="
+              which javac
+              javac -version
+
+              echo "===== MAVEN ====="
+              which mvn
+              mvn -version
+           '''
+           }
+        }  
+        stage('maven version'){
+            steps{
+                sh """
+                mvn -version
+                java -version
+                """
+            }
+        }
+
+        stage('mavenclean'){
+            steps {
+
+            
+            sh "mvn clean"
+            }
+        }
+        stage ('maven test'){
+            steps{
+                sh "mvn test"
+            }
+        }
+        stage('maven package'){
+            steps{
+                sh 'mvn package'
+            }
+        }
+        stage('store artifacts'){
+            steps{
+                archiveArtifacts artifacts: 'target/*.jar',
+                fingerprint: true
+            }
+        }
+        stage('check build artifacts'){
+            steps{
+                sh "ls -lh target/"
+            }
+        }
+
+    }
+}

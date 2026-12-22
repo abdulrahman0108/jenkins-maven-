@@ -1,0 +1,26 @@
+pipeline{
+    agent any
+    stages{
+        stage('copy_artifacts'){
+            steps{
+                step([
+                    $class: 'CopyArtifact',
+                    projectName: 'maven-artifacts',
+                    selector: [
+                        $class: 'SpecificBuildSelector',
+                        buildNumber: '1'
+                    ]
+                ])
+            }
+        }
+        stage('verfy artifact'){
+            steps{
+                sh '''
+                echo "chwckign copied jar files"
+                find . -type f -name "*.jar" -print
+                ls -lh target/
+                '''
+            }
+        }
+    }
+}

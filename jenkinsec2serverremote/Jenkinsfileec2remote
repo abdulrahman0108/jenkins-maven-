@@ -1,0 +1,30 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('SSH Connection') {
+            steps {
+
+                withCredentials([
+                    sshUserPrivateKey(
+                        credentialsId: 'remote-ec2-ssh',
+                        keyFileVariable: 'SSH_KEY',
+                        usernameVariable: 'SSH_USER'
+                    )
+                ]) {
+
+                    sh '''
+                        echo "Connecting to Remote EC2..."
+
+                        ssh -i "$SSH_KEY" \
+                        -o StrictHostKeyChecking=accept-new \
+                        "$SSH_USER@16.176.1.181" \
+                        'hostname; whoami; date'
+
+                    '''
+                }
+            }
+        }
+    }
+}

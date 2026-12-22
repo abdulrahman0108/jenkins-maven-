@@ -1,0 +1,18 @@
+pipeline{
+    agent any
+    stages{
+        stage('Git checkout'){
+            steps{
+                git branch:'master',
+                url: 'https://github.com/jenkins-docs/simple-java-maven-app.git'
+
+            }
+
+        }
+        stage('List source code'){
+            steps{
+                sh 'ls -la'
+            }
+        }
+    }
+}

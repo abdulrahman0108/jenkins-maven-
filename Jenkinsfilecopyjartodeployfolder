@@ -1,0 +1,29 @@
+pipeline{
+    agent any
+    stages{
+        stage('last success build'){
+            steps{
+                  copyArtifacts(
+                    projectName : 'maven artifacts'
+                  )
+            }
+        }
+
+        stage('Deploy Application') {
+            steps {
+                sh '''
+                    echo "Starting deployment..."
+        
+                    mkdir -p deploy
+        
+                    cp target/*.jar deploy/
+        
+                    echo "Deployment package:"
+                    ls -lh deploy/
+        
+                    echo "Deployment preparation completed!"
+                '''
+            }
+        }
+    }
+}

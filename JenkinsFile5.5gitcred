@@ -1,0 +1,20 @@
+pipeline {
+    agent any
+    stages {
+        stage('Git checkout') {
+            steps {
+                git branch : 'main',
+                credentialsId : 'github-credentials',
+                url : 'https://github.com/abdulrahman0108/serverlesscicd.git'
+            }
+        }
+        stage('verifuy') {
+            steps{
+                sh 'ls -la'
+                sh 'git log -1 --oneline'
+                sh 'git remote -v'
+                sh 'ls -la'
+            }
+        }
+    }
+}

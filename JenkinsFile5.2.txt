@@ -1,0 +1,16 @@
+pipeline{
+    agent any
+    stages {
+        stage('git check out') {
+            steps{
+                sh 'git --version'
+            }
+        }
+        stage('check workspace') {
+            steps{
+                sh 'ls -la'
+                sh 'pwd'
+            }
+        }
+    }
+}

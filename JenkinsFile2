@@ -1,0 +1,17 @@
+pipeline {
+    agent any 
+    stages {
+        stage('Deployment Information') {
+            steps{
+                script{
+                    def DEPLOY_ENV = "UAT"
+                    def  APP_NAME = 'PaymentService'
+
+                    sh """
+                    echo "This environment is ${DEPLOY_ENV}and the app name is ${APP_NAME}"
+                    """
+                }
+            }
+        }
+    }
+}
