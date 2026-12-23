@@ -1,0 +1,23 @@
+pipeline{
+    agent any
+    stages{
+        stage('github checkout'){
+            steps{
+                git branch : 'main',
+                url: 'https://github.com/abdulrahman0108/jenkins-maven-.git'
+            }
+        }
+        stage('Check Files') {
+            steps {
+                sh '''
+                    echo "Current directory:"
+                    pwd
+
+                    echo "Files downloaded from GitHub:"
+                    ls -la
+                '''
+            }
+        }
+    }
+
+}
