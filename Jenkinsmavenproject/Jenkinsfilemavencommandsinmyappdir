@@ -1,0 +1,37 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('GitHub Checkout') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/abdulrahman0108/jenkins-maven-.git'
+            }
+        }
+        stage('Maven Clean') {
+            steps {
+                dir('my-app') {
+                    sh 'mvn clean'
+                }
+            }
+    }
+
+        stage('Maven Test') {
+            steps {
+                dir('my-app') {
+                    sh 'mvn test'
+                }
+        }
+}
+
+        stage('Maven Package') {
+            steps {
+                dir('my-app') {
+                    sh 'mvn package'
+                }
+            }
+        }
+    }
+
+}

@@ -89,18 +89,21 @@ pipeline {
                     '''
                 }
             }
-       }
-       stage('Inspect JAR on Remote EC2') {
+       }//checks java path as its failing with jar command 
+       stage('Check Remote Java') {
             steps {
                 sshagent(credentials: ['remote-ec2-ssh']) {
                     sh '''
                         ssh -o StrictHostKeyChecking=no \
                         ec2-user@16.176.1.181 \
-                        "jar tf /home/ec2-user/jenkins-maven-project-1.0-SNAPSHOT.jar"
+                        "which java; java -version; echo JAVA_HOME=\\$JAVA_HOME; ls -l /usr/bin/jar"
                     '''
                 }
             }
         }
+
        
     }
 }
+/* this pipeline ios not holding jdk tools on next v7 version 
+will be installing jdk tools */

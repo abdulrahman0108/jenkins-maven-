@@ -1,0 +1,57 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('GitHub Checkout') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/abdulrahman0108/jenkins-maven-.git'
+            }
+        }
+
+        stage('Generate Maven Project') {
+            steps {
+                sh '''
+                    mvn archetype:generate \
+                        -DgroupId=com.example \
+                        -DartifactId=jenkins-maven-project \
+                        -DarchetypeArtifactId=maven-archetype-quickstart \
+                        -DinteractiveMode=false
+
+                    cp -r jenkins-maven-project/. .
+                    rm -rf jenkins-maven-project
+                else
+                    echo "pom.xml already exists. Skipping project generation."
+                 fi
+                '''
+            }
+        }
+        stage('java version'){
+            steps {
+                sh'java -version'
+            }
+        }
+        stage('maven clean'){
+            steps{
+                sh 'mvn clean'
+            }
+        }
+        stage('maven test'){
+            steps{
+                sh 'mvn test'
+            }
+        }
+        stage('maven package'){
+            steps{
+                sh 'mvn package'
+            }
+        }
+        stage('Archive artifacts'){
+            steps{
+                archiveArtifacts artifacts : 'target/*.jar',
+                fingerprint: true
+            }
+        }
+    }
+}
